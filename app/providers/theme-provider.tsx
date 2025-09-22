@@ -31,7 +31,18 @@ export function ThemeProvider({
         if (typeof window === "undefined") {
             return defaultTheme;
         }
-        return (localStorage.getItem(storageKey) as Theme) || defaultTheme;
+        
+        // Try to get theme from localStorage first
+        try {
+            const storedTheme = localStorage.getItem(storageKey) as Theme;
+            if (storedTheme && (storedTheme === "dark" || storedTheme === "light" || storedTheme === "system")) {
+                return storedTheme;
+            }
+        } catch (error) {
+            console.warn("Failed to read theme from localStorage:", error);
+        }
+        
+        return defaultTheme;
     });
 
     useEffect(() => {
@@ -53,15 +64,27 @@ export function ThemeProvider({
         }
 
         root.classList.add(theme);
-    }, [theme]);
+        
+        // Save to localStorage whenever theme changes
+        try {
+            localStorage.setItem(storageKey, theme);
+        } catch (error) {
+            console.warn("Failed to save theme to localStorage:", error);
+        }
+    }, [theme, storageKey]);
 
     const value = {
         theme,
-        setTheme: (theme: Theme) => {
+        setTheme: (newTheme: Theme) => {
+            // Save to localStorage immediately when theme is set
             if (typeof window !== "undefined") {
-                localStorage.setItem(storageKey, theme);
+                try {
+                    localStorage.setItem(storageKey, newTheme);
+                } catch (error) {
+                    console.warn("Failed to save theme to localStorage:", error);
+                }
             }
-            setTheme(theme);
+            setTheme(newTheme);
         },
     };
 

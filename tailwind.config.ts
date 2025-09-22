@@ -17,7 +17,22 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        'jakarta': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+      },
       colors: {
+        // Custom Notuly colors
+        'notuly': {
+          'dark': '#2D2D2D',
+          'primary': '#034391', //warna pt pal
+          'light': '#F6F7F9', // warna putijh
+          'muted': '#E9E9E9', //neutral
+          'text': {
+            'primary': '#171717',
+            'secondary': '#606060',
+            'light': '#FFFFFF',
+          }
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

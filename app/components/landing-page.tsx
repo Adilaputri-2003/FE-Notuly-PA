@@ -1,154 +1,142 @@
+import React from "react";
+import { Link } from "react-router";
+import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
-import { ArrowRight, Mic, Brain, Search, Zap, Shield, Users } from "lucide-react";
+import { Mic, Podcast, Sun, Moon, MessageSquare, FileText, Sparkles } from "lucide-react";
+import { ThemeToggle } from "~/components/theme-toggle";
+
+const navigationItems = [
+  { label: "About", href: "#about" },
+  { label: "How-it-Works", href: "#how-it-works" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "FAQ", href: "#fap" },
+];
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-muted">
-      {/* Hero Section */}
-      <div className="container mx-auto px-4 py-16">
-        <div className="text-center max-w-4xl mx-auto mb-16">
-          <div className="mb-8">
-            <h1 className="text-6xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent mb-6">
-              Notuly
+    <div className="bg-notuly-light dark:bg-background w-full min-h-screen relative">
+      {/* Background Pattern SVG */}
+      <div
+        className="absolute inset-0 opacity-60 "
+        style={{
+          backgroundImage: `url('/assets/images/img_bg_landing_page.svg')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Navigation */}
+      <nav className="flex w-full max-w-4xl mx-auto items-center justify-between px-3 py-2 absolute top-8 left-1/2 transform -translate-x-1/2 bg-[#2D2D2D] backdrop-blur-md rounded-[20px] shadow-lg border border-white/10">
+        <div className="inline-flex items-center gap-1">
+          <Podcast className="w-[30px] h-[30px] text-[#348EFB] " />
+          <div className="font-bold text-white text-2xl font-jakarta">
+            Notuly
+          </div>
+        </div>
+
+        <div className="hidden md:inline-flex items-center gap-8">
+          {navigationItems.map((item, index) => (
+            <a
+              key={index}
+              href={item.href}
+              className="font-medium text-white text-base hover:text-white/80 transition-colors font-jakarta"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="inline-flex items-center gap-3">
+          <ThemeToggle />
+          <Button className="px-6 md:px-9 py-3.5 bg-[#034391] rounded-[16px] text-white font-bold text-sm md:text-base hover:bg-[#034391]/90 font-jakarta">
+            <Link to="/dashboard" className="no-underline text-white">
+              Login
+            </Link>
+          </Button>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="flex flex-col items-center gap-6 absolute top-[167px] left-1/2 transform -translate-x-1/2 w-full max-w-4xl px-4">
+        <div className="inline-flex flex-col items-center gap-3">
+          <Badge className="inline-flex items-center gap-2 pl-1 pr-3 py-1 bg-[#E9E9E9] dark:bg-muted/80 backdrop-blur-sm rounded-full text-notuly-text-primary dark:text-muted-foreground hover:bg-[#E9E9E9]/80 dark:hover:bg-muted border-none">
+            <img className="w-8 h-8" alt="Shield Icon" src="/assets/icons/ic_shield.svg" />
+            <span className="font-medium text-notuly-text-primary dark:text-muted-foreground text-base font-jakarta">
+              Smart Notes, Smart Meeting
+            </span>
+          </Badge>
+
+          <div className="inline-flex flex-col items-center gap-4">
+            <h1 className="w-full max-w-4xl font-bold text-notuly-text-primary dark:text-foreground text-3xl md:text-5xl lg:text-[54px] text-center leading-tight md:leading-[67px] font-jakarta px-4">
+              Revolutionizing Communication for a Better Tomorrow, Today
             </h1>
-            <h2 className="text-4xl font-bold text-foreground mb-6">
-              AI-Powered Note Taking
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-              Transform your thoughts into intelligent notes with AI-powered voice recording, 
-              automatic transcription, and smart insights that help you capture and organize ideas effortlessly.
+
+            <p className="w-full max-w-md font-normal text-notuly-text-secondary dark:text-muted-foreground text-base text-center font-jakarta px-4">
+              AI-powered service that transcribes and summarizes speeches or
+              meetings, transforming spoken words into clear and structured
+              minutes.
             </p>
           </div>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Button size="lg" className="text-lg px-8 py-4">
-              <Mic className="mr-2 h-5 w-5" />
-              Start Recording
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-            <Button variant="outline" size="lg" className="text-lg px-8 py-4">
-              Watch Demo
-            </Button>
+        </div>
+
+        <div className="inline-flex items-center justify-center gap-4">
+          <Button className="inline-flex items-center justify-center gap-2.5 px-6 md:px-8 py-4 md:py-6 bg-[#034391] rounded-full shadow-lg text-white font-medium text-base hover:bg-[#034391]/90 font-jakarta">
+            <Link to="/dashboard" className="no-underline text-white">
+              Get Started
+            </Link>
+          </Button>
+        </div>
+      </main>
+
+      {/* Floating Feature Cards - Hidden on Mobile */}
+      <div className="hidden md:block absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Card 1 - Speech Recognition */}
+        <div className="absolute top-32 left-8 md:left-16 lg:left-24 transform rotate-12 hover:rotate-6 transition-transform duration-500 pointer-events-auto">
+          <div className="w-48 h-32 bg-white/40 dark:bg-gray-800/40 backdrop-blur-xl rounded-2xl shadow-[0_8px_32px_rgba(3,67,145,0.3)] dark:shadow-[0_8px_32px_rgba(52,142,251,0.2)] p-4 transform perspective-1000 rotateX-12 rotateY-12 border border-white/20 dark:border-gray-700/20">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-[#034391]/30 to-[#034391]/10 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                <Mic className="w-5 h-5 text-[#034391] dark:text-[#348EFB]" />
+              </div>
+              <h3 className="font-bold text-sm text-notuly-text-primary dark:text-white font-jakarta">Speech to Text</h3>
+            </div>
+            <p className="text-xs text-notuly-text-secondary dark:text-gray-300 font-jakarta leading-relaxed">
+              Convert speech into accurate text transcription with AI precision
+            </p>
           </div>
         </div>
 
-        {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-            <CardHeader>
-              <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                <Mic className="h-6 w-6 text-primary" />
+        {/* Card 2 - AI Summary */}
+        <div className="absolute top-20 right-8 md:right-16 lg:right-24 transform -rotate-12 hover:-rotate-6 transition-transform duration-500 pointer-events-auto">
+          <div className="w-48 h-32 bg-white/40 dark:bg-gray-800/40 backdrop-blur-xl rounded-2xl shadow-[0_8px_32px_rgba(3,67,145,0.25)] dark:shadow-[0_8px_32px_rgba(52,142,251,0.15)] p-4 transform perspective-1000 rotateX-12 rotateY--12 border border-white/20 dark:border-gray-700/20">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-[#034391]/25 to-[#034391]/8 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                <Sparkles className="w-5 h-5 text-[#034391] dark:text-[#348EFB]" />
               </div>
-              <CardTitle>Voice Recording</CardTitle>
-              <CardDescription>
-                Record your thoughts naturally with high-quality audio capture and real-time transcription.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-            <CardHeader>
-              <div className="w-12 h-12 bg-purple-600/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-purple-600/20 transition-colors">
-                <Brain className="h-6 w-6 text-purple-600" />
-              </div>
-              <CardTitle>AI Intelligence</CardTitle>
-              <CardDescription>
-                Smart summaries, key insights, and automatic organization powered by advanced AI.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-            <CardHeader>
-              <div className="w-12 h-12 bg-green-600/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-600/20 transition-colors">
-                <Search className="h-6 w-6 text-green-600" />
-              </div>
-              <CardTitle>Smart Search</CardTitle>
-              <CardDescription>
-                Find your notes instantly with semantic search that understands context and meaning.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-            <CardHeader>
-              <div className="w-12 h-12 bg-orange-600/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-orange-600/20 transition-colors">
-                <Zap className="h-6 w-6 text-orange-600" />
-              </div>
-              <CardTitle>Lightning Fast</CardTitle>
-              <CardDescription>
-                Instant sync across all devices with real-time collaboration and offline support.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-            <CardHeader>
-              <div className="w-12 h-12 bg-blue-600/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-600/20 transition-colors">
-                <Shield className="h-6 w-6 text-blue-600" />
-              </div>
-              <CardTitle>Secure & Private</CardTitle>
-              <CardDescription>
-                End-to-end encryption ensures your notes and recordings stay private and secure.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-            <CardHeader>
-              <div className="w-12 h-12 bg-pink-600/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-pink-600/20 transition-colors">
-                <Users className="h-6 w-6 text-pink-600" />
-              </div>
-              <CardTitle>Team Collaboration</CardTitle>
-              <CardDescription>
-                Share and collaborate on notes with your team in real-time with smart permissions.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-        </div>
-
-        {/* Stats Section */}
-        <div className="bg-card border rounded-lg p-8 mb-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">10K+</div>
-              <div className="text-muted-foreground">Notes Created</div>
+              <h3 className="font-bold text-sm text-notuly-text-primary dark:text-white font-jakarta">AI Summary</h3>
             </div>
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">500+</div>
-              <div className="text-muted-foreground">Hours Transcribed</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">99.9%</div>
-              <div className="text-muted-foreground">Uptime</div>
-            </div>
+            <p className="text-xs text-notuly-text-secondary dark:text-gray-300 font-jakarta leading-relaxed">
+              Generate intelligent summaries from meeting transcriptions
+            </p>
           </div>
         </div>
 
-        {/* CTA Section */}
-        <div className="text-center">
-          <Card className="max-w-2xl mx-auto">
-            <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-4">Ready to transform your note-taking?</h3>
-              <p className="text-muted-foreground mb-6">
-                Join thousands of users who have revolutionized their productivity with Notuly.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="text-lg px-8 py-4">
-                  Get Started Free
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-                <Button variant="outline" size="lg" className="text-lg px-8 py-4">
-                  Learn More
-                </Button>
+        {/* Card 3 - Smart Notes */}
+        <div className="absolute bottom-16 left-8 md:left-16 lg:left-32 transform rotate-6 hover:rotate-3 transition-transform duration-500 pointer-events-auto">
+          <div className="w-48 h-32 bg-white/40 dark:bg-gray-800/40 backdrop-blur-xl rounded-2xl shadow-[0_8px_32px_rgba(3,67,145,0.2)] dark:shadow-[0_8px_32px_rgba(52,142,251,0.1)] p-4 transform perspective-1000 rotateX-12 border border-white/20 dark:border-gray-700/20">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-[#034391]/20 to-[#034391]/5 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                <FileText className="w-5 h-5 text-[#034391] dark:text-[#348EFB]" />
               </div>
-            </CardContent>
-          </Card>
+              <h3 className="font-bold text-sm text-notuly-text-primary dark:text-white font-jakarta">Smart Notes</h3>
+            </div>
+            <p className="text-xs text-notuly-text-secondary dark:text-gray-300 font-jakarta leading-relaxed">
+              Transform conversations into structured meeting notes
+            </p>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-
-export default LandingPage;
