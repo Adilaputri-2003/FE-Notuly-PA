@@ -1,23 +1,5 @@
 import { pgTable, varchar, text, timestamp, jsonb, uuid, vector } from "drizzle-orm/pg-core";
 
-// --- Dummy placeholder untuk circular ref ---
-let rolesRef: any;
-
-// Users dulu, role_id pakai any sementara
-export const users = pgTable("users", {
-  id: uuid().primaryKey().defaultRandom(),
-  username: varchar().notNull(),
-  password: varchar().notNull(),
-  role_id: uuid(), // nanti di-relasi manual
-  created_at: timestamp().defaultNow().notNull(),
-  updated_at: timestamp().defaultNow().notNull(),
-  deleted_at: timestamp(),
-  created_by: uuid(),
-  updated_by: uuid(),
-  deleted_by: uuid(),
-});
-
-// Lalu roles
 export const roles = pgTable("roles", {
   id: uuid().primaryKey().defaultRandom(),
   name: varchar().notNull(),
@@ -29,9 +11,18 @@ export const roles = pgTable("roles", {
   deleted_by: uuid(),
 });
 
-// Setelah roles ada, kita update users.role_id reference
-rolesRef = roles; 
-(users as any).schema.role_id = uuid().references(() => rolesRef.id);
+export const users = pgTable("users", {
+  id: uuid().primaryKey().defaultRandom(),
+  username: varchar().notNull(),
+  password: varchar().notNull(),
+  role_id: uuid().references(() => roles.id),
+  created_at: timestamp().defaultNow().notNull(),
+  updated_at: timestamp().defaultNow().notNull(),
+  deleted_at: timestamp(),
+  created_by: uuid(),
+  updated_by: uuid(),
+  deleted_by: uuid(),
+});
 
 export const meetings = pgTable("meetings", {
   id: uuid().primaryKey().defaultRandom(),
